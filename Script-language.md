@@ -1,7 +1,5 @@
 ## CaRpg uses Angelscript language, for syntax check [their manual](http://www.angelcode.com/angelscript/sdk/docs/manual/index.html). This document is WIP as scripting is not available yet for version 0.5.
 
-**Member variables shouldn't be modified from script (unless there is written that they can be) because they won't have side effects (send to other players, update gui), use specific functions for that.**
-
 # Helper
 ## Helper types
 - Int2 - 2d integer point
@@ -15,11 +13,26 @@
 - void Error(const string& in) - log error message.
 - string Format(?in, ...) - format string C# like that takes position parameters, takes from 1 to 9 parameters (may increase in feature). Example: Format("{0}: {1}", C.player.name, C.player.level);
 
-# Types
-## Location
-Location on world map.
+# Enums
+CLASS - player/hero class.
+- BARBARIAN
+- BARD
+- CLERIC
+- DRUID
+- HUNTER
+- MAGE
+- MONK
+- PALADIN,
+- ROGUE
+- WARRIOR
 
-Types LOCATION_TYPE:
+HERO_MODE - Hero mode.
+- HM_WANDER - wanders around town
+- HM_WAIT - wait in place
+- HM_FALLOW - fallow leader
+- HM_LEAVE - leaving location
+
+LOCATION_TYPE - world map location type.
 - L_CITY
 - L_CAVE
 - L_CAMP
@@ -30,24 +43,43 @@ Types LOCATION_TYPE:
 - L_ENCOUNTER
 - L_ACADEMY
 
+# Types
+## Location
+Location on world map.
+
 Members:
-- LOCATION_TYPE type
+- const LOCATION_TYPE type
 
 ## HeroData
 Recruit-able units specific data.
 
 Members:
+- const CLASS clas - hero class
+- const int credit - gold need to pay to other team members
+- const bool free - don't receive gold when in team
+- bool know_name - player know this hero name (can't change from true to false)
 - bool lost_pvp - true if unit lost pvp recently
+- bool melee - true if hero prefer melee combat instead of ranged
+- HERO_MODE mode - hero mode (fallow/wait/wander)
+- const string name - hero name
+- const bool team_member - true if is team member
+- const Unit@ unit - unit pointer
 
 ## Player
-Player specific data of unit. Members:
-- Unit@ unit - pointer to Unit
-
-## Team
-Global instance representing player team. Active team members mean that the take share in gold, inactive are free.
+Player specific data of unit.
 
 Members:
-- bool - is_bandit - true if player should be attacked by citizens, can be changed
+- const CLASS clas - player class
+- const int credit - gold need to pay to other team members
+- const string name - hero name
+- const Unit@ unit - pointer to Unit
+
+## Team
+Global instance Team, representing player team. Active team members mean that the take share in gold, inactive are free.
+
+Members:
+- bool - allow_free_recruit - can recruit free first hero
+- const bool - is_bandit - true if player should be attacked by citizens, can be changed
 
 Methods:
 - uint GetActiveNpcCount() - return active npc count
@@ -68,20 +100,21 @@ Methods:
 In game unit, can be npc or player.
 
 Members:
-- Player@ player - pointer to Player type, null for npc
-- HeroData@ hero - hero data (recruit-able units) or null
-- int gold - gold owned by unit
-- Vec3 pos - in location position
+- const int gold - gold owned by unit
+- const HeroData@ hero - hero data (recruit-able units) or null
+- const int level - unit level
+- const Player@ player - pointer to Player type, null for npc
+- const Vec3 pos - in location position
 
 Methods:
 - float GetHpp() - returns health percentage (0-1)
 
 # Script context
 Script context is global property C, that contains various global instances.
-- Location@ location - current location
-- Unit@ talker - current dialog npc talker
-- Player@ player - current player in dialog or local_player
-- Player@ local_player - local player for this client
+- const Location@ location - current location
+- const Unit@ talker - current dialog npc talker
+- const Player@ player - current player in dialog or local_player
+- const Player@ local_player - local player for this client
 
 Example:
 ```
