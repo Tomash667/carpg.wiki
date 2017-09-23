@@ -132,9 +132,9 @@ o_l_!1!bench_5
 Fizyka nie uwzględnia obrotu! (Przynajmniej na razie)
 
 Rodzaje fizyki:
-- circle - okrąg
+- circle - okrąg, blokuje rzucanie czarów
 - circlev - okrąg, kamera ignoruje
-- square - kwadrat
+- square - kwadrat, blokuje rzucanie czarów
 - squarev - kwadrat, kamera ignoruje
 - squarevp - sześcian, kamera ignoruje
 - squarecam - sześcian, blokuje tylko kamerę
