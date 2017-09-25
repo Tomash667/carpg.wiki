@@ -44,10 +44,14 @@ LOCATION_TYPE - world map location type.
 - L_ACADEMY
 
 # Types
+## Item
+Base item.
+
 ## Location
 Location on world map.
 
 Members:
+- const string name
 - const LOCATION_TYPE type
 
 ## HeroData
@@ -65,6 +69,16 @@ Members:
 - const bool team_member - true if is team member
 - const Unit@ unit - unit pointer
 
+## HumanData
+Human specific data, hair color/type etc.
+
+Members:
+- const int beard - beard type or -1 if none
+- const float height - unit height (1.0 +- 0.15), 1.0 = ~180 cm
+- const int hair - hair type or -1 if none
+- const Vec4 hair_color
+- const int mustache - mustache type or -1 if none
+
 ## Player
 Player specific data of unit.
 
@@ -73,28 +87,6 @@ Members:
 - const int credit - gold need to pay to other team members
 - const string name - hero name
 - const Unit@ unit - pointer to Unit
-
-## Team
-Global instance Team, representing player team. Active team members mean that the take share in gold, inactive are free.
-
-Members:
-- bool - allow_free_recruit - can recruit free first hero
-- const bool - is_bandit - true if player should be attacked by citizens, can be changed
-
-Methods:
-- uint GetActiveNpcCount() - return active npc count
-- uint GetActiveTeamSize() - return active team size
-- Unit@ GetLeader() - return current leader
-- uint GetMaxSize() - return max team size (currently 8)
-- uint GetNpcCount() - return npc count
-- uint GetTeamSize() - get team size
-- bool HaveActiveNpc() - return true if there is any active npc in team
-- bool HaveNpc() - return true if there is any npc in team
-- bool HaveOtherActiveTeamMember() - return true if there is other active team member (besides local_player)
-- bool HaveOtherPlayer() - return true if there is other player besides local_player
-- bool IsAnyoneAlive() - return true if anyone is alive
-- bool IsLeader(Unit@ unit) - return true if unit is leader
-- bool IsTeamMember(Unit@ unit) - return true if unit is team member
 
 ## Unit
 In game unit, can be npc or player.
@@ -108,8 +100,17 @@ Members:
 
 Methods:
 - float GetHpp() - returns health percentage (0-1)
+- uint GiveGold(Unit@ unit, uint gold) - give gold to other unit, return number of gold given
 
-# Script context
+# Global objects
+## Items
+Global handling of items.
+
+Methods:
+- Item@ Get(const string& in id) - return item by id, throw if not found
+- Item@ TryGet(const string& in id) - return item by id or null
+
+## Script context
 Script context is global property C, that contains various global instances.
 - const Location@ location - current location
 - const Unit@ talker - current dialog npc talker
@@ -120,3 +121,27 @@ Example:
 ```
 Info(C.player.name)
 ```
+
+## Team
+Global instance Team, representing player team. Active team members mean that the take share in gold, inactive are free.
+
+Members:
+- bool - allow_free_recruit - can recruit free first hero
+- const bool - is_bandit - true if player should be attacked by citizens, can be changed
+
+Methods:
+- Unit@ GetActiveMember(uint index) - get active member by index
+- uint GetActiveNpcCount() - return active npc count
+- uint GetActiveTeamSize() - return active team size
+- Unit@ GetLeader() - return current leader
+- uint GetMaxSize() - return max team size (currently 8)
+- uint GetNpcCount() - return npc count
+- uint GetTeamSize() - get team size
+- bool HaveActiveNpc() - return true if there is any active npc in team
+- Unit@ GetMember(uint index) - get member by index
+- bool HaveNpc() - return true if there is any npc in team
+- bool HaveOtherActiveTeamMember() - return true if there is other active team member (besides local_player)
+- bool HaveOtherPlayer() - return true if there is other player besides local_player
+- bool IsAnyoneAlive() - return true if anyone is alive
+- bool IsLeader(Unit@ unit) - return true if unit is leader
+- bool IsTeamMember(Unit@ unit) - return true if unit is team member
