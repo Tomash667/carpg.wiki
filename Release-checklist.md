@@ -1,8 +1,8 @@
 ## Release checklist
 1. Run all tests
-  + verify no loading errors in polish/english language
-  + singleplayer: enter location, change level, save, load, save & load on map, loading old saves
-  + multiplayer: enter location, change level, save, load, save & load on map
+   + verify no loading errors in polish/english language
+   + singleplayer: enter location, change level, save, load, save & load on map, loading old saves
+   + multiplayer: enter location, change level, save, load, save & load on map
 1. Update version in Version.h and SaveState.h, replace V_CURRENT
 1. Update readme.txt, changelog.txt and other language versions
 1. Check copyright date (MainMenu.cpp, resource.rc)
