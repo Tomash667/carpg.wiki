@@ -10,6 +10,7 @@
 1. Create pak (remember to check if there aren't any unused files copied from data)
 1. Commit changes, create tag
 1. Upload zips
-1. Update website changelog.txt, last version, version in main website and backup server (carpgdata/wersja)
+1. Update website changelog.txt, add new version to download
 1. Add news
+1. Update carpgdata/wersja on main website and backup server
 1. All done!
