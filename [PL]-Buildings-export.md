@@ -138,6 +138,7 @@ Rodzaje fizyki:
 - squarev - kwadrat, kamera ignoruje
 - squarevn - kwadrat, blokuje rzucanie czarów ale nie kamerę (używany na arenie)
 - squarevp - sześcian, kamera ignoruje
+- squarevpa - sześcian, brak colidera, kamera ignoruje
 - squarecam - sześcian, blokuje tylko kamerę
 - xsphere - kula kolizji dla kamery (używane na arenie)
 
