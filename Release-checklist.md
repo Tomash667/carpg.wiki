@@ -6,7 +6,8 @@
    + verify no loading errors in polish/english language
    + singleplayer: enter location, change level, save, load, save & load on map, loading old saves
    + multiplayer: enter location, change level, save, load, save & load on map
-   + enter tutorial, alt tab in game
+   + alt tab in game fullscreen
+   + finish tutorial
 1. Update readme.txt, changelog.txt and other language versions
 1. Create pak (remember to check if there aren't any unused files copied from data)
 1. Commit changes, create tag
