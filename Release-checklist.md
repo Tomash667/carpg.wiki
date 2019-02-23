@@ -1,6 +1,6 @@
 ## Release checklist
 1. Update version in Version.h and SaveState.h, replace V_MAIN, V_DEV, V_FEATURE, set V_CURRENT to correct value
-1. Check copyright date (MainMenu.cpp, resource.rc)
+1. Check copyright date (MainMenu.cpp, resource.rc, LICENSE)
 1. Build release version
 1. Run all tests
    + verify no loading errors in polish/english language
