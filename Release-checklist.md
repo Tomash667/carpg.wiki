@@ -10,9 +10,9 @@
    + finish tutorial
 1. Update readme.txt, changelog.txt and other language versions
 1. Create pak (remember to check if there aren't any unused files copied from data)
-1. Commit changes, create tag
+1. Commit changes, create tag, edit github release notes
 1. Upload zips
 1. Update website changelog.txt, add new version to download
 1. Add news
-1. Update carpgdata/wersja on main website and backup server
+1. Update carpgdata/wersja, update lobby api version
 1. All done!
