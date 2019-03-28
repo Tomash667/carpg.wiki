@@ -4,8 +4,8 @@
 1. Build release version
 1. Run all tests
    + verify no loading errors in polish/english language
-   + singleplayer: enter location, change level, save, load, save & load on map, loading old saves
-   + multiplayer: enter location, change level, save, load, save & load on map
+   + singleplayer: enter location, change level, save, load, save & load on map, encounter, loading old saves
+   + multiplayer: enter location, change level, save, load, save & load on map, encounter, quickload inside level/on map
    + alt tab in game fullscreen
    + finish tutorial
 1. Update readme.txt, changelog.txt and other language versions
