@@ -16,5 +16,5 @@
 1. Upload zips
 1. Update website changelog.txt, add new version to download
 1. Add news
-1. Update update lobby api version/changelog
+1. Update lobby api version/changelog
 1. All done!
