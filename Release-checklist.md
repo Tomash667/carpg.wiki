@@ -10,6 +10,7 @@
    + finish tutorial
    + crash reporting
    + mp visit all test
+   + use -test command parameter
 1. Update readme_\*.txt and changelog_\*.txt
 1. Create pak (remember to check if there aren't any unused files copied from data)
 1. Verify packed build running
