@@ -12,7 +12,7 @@ Some animation and empty names are hardcoded to use polish names (hopeful it wil
 - biegnie - run (optional if unit can't run - *slow* flag)
 - w_lewo - rotate left
 - w_prawo - rotate right
-- combat - in combat, standing
+- bojowy - in combat, standing
 - umiera - dying
 - trafiony - hurt animation (optional if unit have *dont_suffer* flag)
 - atak1..5 - attack
